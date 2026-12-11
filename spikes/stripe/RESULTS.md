@@ -55,10 +55,26 @@ recent invoices rather than just the newest, specifically because of this.
 
 Tier pricing itself worked as configured once triggered: $0.20/unit for
 units 1–500 is a flat per-unit tier (not a flat fee), so 30 × $0.20 = $6.00
-is correct graduated-tier math for a volume entirely inside tier 1. A
-larger run (600+ units) would be needed to see tier 2/3 math exercised; this
-spike didn't test that (out of scope — the 30 events specified stayed in
-tier 1 by design of the task).
+is correct graduated-tier math for a volume entirely inside tier 1.
+
+**Follow-up check (600 events, separate un-thresholded subscription):** tier
+2 math was verified directly against an invoice preview. 600 units produced
+`amount_due: $112.00`, split into two distinct invoice line items — `500 ×
+Tier 1 at $0.20/month = $100.00` and `100 × Tier 2 at $0.12/month = $12.00` —
+confirming graduated tiers compute correctly past the 500-unit boundary.
+Note this required a subscription with **no** `billing_thresholds`: the
+$5 threshold used elsewhere in this spike would close an invoicing period
+at ~25 units (well under 500), so cumulative usage would never reach tier 2
+within a single invoice if thresholds were active. **If the product uses
+both graduated tiers and billing thresholds together, pick the threshold
+value carefully — too low a threshold means customers are invoiced in tier-1-only
+chunks and effectively never reach the cheaper tier 2/3 rates.**
+
+Also observed: meter event ingestion has real lag before usage is reflected
+in an invoice/preview — in this test, 441 of 600 units were visible after
+~25s, and the full 600 only after ~60s. Don't assume a meter event is
+queryable immediately after `meterEvents.create()` returns; poll with a
+delay before reading usage back.
 
 **Did any error suggest a restriction on India-registered accounts, especially
 around USD?**
@@ -113,11 +129,10 @@ suites** — it is not instant and the exact time is not guaranteed.
    `https`-based client silently fails with `StripeConnectionError`. Had to
    construct the client with `httpClient: Stripe.createFetchHttpClient()`
    and set `NODE_USE_ENV_PROXY=1` for Node's fetch to pick up the proxy.
-5. **Graduated tiers were not exercised past tier 1** in this run (30 units
-   stayed well under the 500-unit tier-1 ceiling). If the product needs
-   confidence in tier 2/3 math or threshold behavior near a tier boundary,
-   a follow-up spike sending 600+ and 5,001+ events would be worth doing
-   before relying on this pricing model in production.
+5. **Tier 2 confirmed, tier 3 still untested.** A 600-unit follow-up check
+   (see above) confirmed tier 2 math ($0.12/unit, 501–5,000 range). Tier 3
+   (>5,000 units, $0.08/unit) still hasn't been exercised — would need
+   5,001+ events in one un-thresholded billing period to verify.
 
 ## Step-by-step summary (final run)
 

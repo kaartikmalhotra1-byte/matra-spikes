@@ -1,0 +1,231 @@
+{
+  "app": "Pocketwise",
+  "description": "Demo strings for a made-up US budgeting app launching in India. Languages: en (source), hi, ta, bn. Some strings contain deliberately planted bugs; see answer_key.json.",
+  "screens": ["onboarding", "home", "pay_bill", "kyc", "settings", "notifications"],
+  "strings": {
+    "onboarding.title": {
+      "screen": "onboarding",
+      "en": "Take control of your money",
+      "hi": "अपने पैसों पर नियंत्रण रखें",
+      "ta": "உங்கள் பணத்தை உங்கள் கட்டுப்பாட்டில் வைத்திருங்கள்",
+      "bn": "আপনার টাকার নিয়ন্ত্রণ নিন"
+    },
+    "onboarding.subtitle": {
+      "screen": "onboarding",
+      "en": "Track spending, pay bills and save, all in one place.",
+      "hi": "खर्च ट्रैक करें, बिल चुकाएँ और बचत करें, सब एक ही जगह।",
+      "ta": "செலவுகளைக் கண்காணியுங்கள், பில்களைச் செலுத்துங்கள், சேமியுங்கள், அனைத்தும் ஒரே இடத்தில்.",
+      "bn": "খরচ ট্র্যাক করুন, বিল দিন আর সঞ্চয় করুন, সব এক জায়গায়।"
+    },
+    "onboarding.cta_primary": {
+      "screen": "onboarding",
+      "en": "Get started",
+      "hi": "शुरू करें",
+      "ta": "தொடங்குங்கள்",
+      "bn": "শুরু করুন"
+    },
+    "onboarding.cta_secondary": {
+      "screen": "onboarding",
+      "en": "I already have an account",
+      "hi": "मेरा खाता पहले से है",
+      "ta": "எனக்கு ஏற்கனவே கணக்கு உள்ளது",
+      "bn": "আমার আগে থেকেই অ্যাকাউন্ট আছে"
+    },
+    "home.greeting": {
+      "screen": "home",
+      "en": "Good morning, {name}",
+      "hi": "सुप्रभात, {name}",
+      "ta": "காலை வணக்கம், {name}",
+      "bn": "সুপ্রভাত, {name}"
+    },
+    "home.balance_label": {
+      "screen": "home",
+      "en": "Available balance",
+      "hi": "उपलब्ध बैलेंस",
+      "ta": "கிடைக்கும் இருப்பு",
+      "bn": "উপলব্ধ ব্যালেন্স"
+    },
+    "home.spent_this_month": {
+      "screen": "home",
+      "en": "Spent this month",
+      "hi": "इस महीने का खर्च",
+      "ta": "இந்த மாதச் செலவு",
+      "bn": "এই মাসের খরচ"
+    },
+    "home.budget_left": {
+      "screen": "home",
+      "en": "{amount} left in your budget",
+      "hi": "आपके बजट में {amount} बाकी हैं",
+      "ta": "உங்கள் बजट-இல் {amount} மீதம் உள்ளது",
+      "bn": "আপনার বাজেটে {amount} বাকি আছে"
+    },
+    "home.section_upcoming": {
+      "screen": "home",
+      "en": "Upcoming bills",
+      "hi": "आने वाले बिल",
+      "ta": "வரவிருக்கும் பில்கள்",
+      "bn": "আসন্ন বিল"
+    },
+    "home.cta_add_expense": {
+      "screen": "home",
+      "en": "Add expense",
+      "hi": "खर्च जोड़ें",
+      "ta": "செலவைச் சேர்க்கவும்",
+      "bn": "খরচ যোগ করুন"
+    },
+    "pay.title": {
+      "screen": "pay_bill",
+      "en": "Pay electricity bill",
+      "hi": "बिजली का बिल चुकाएँ",
+      "ta": "மின்சாரக் கட்டணத்தைச் செலுத்துங்கள்",
+      "bn": "বিদ্যুতের বিল দিন"
+    },
+    "pay.amount_due": {
+      "screen": "pay_bill",
+      "en": "Amount due",
+      "hi": "देय राशि",
+      "ta": "செலுத்த வேண்டிய தொகை",
+      "bn": "বকেয়া পরিমাণ"
+    },
+    "pay.due_date": {
+      "screen": "pay_bill",
+      "en": "Due on {date}",
+      "hi": "{date} तक देय",
+      "ta": "{date} க்குள் செலுத்த வேண்டும்",
+      "bn": "{date}-এর মধ্যে দিতে হবে"
+    },
+    "pay.pay_from": {
+      "screen": "pay_bill",
+      "en": "Pay from",
+      "hi": "इससे भुगतान करें",
+      "ta": "இதிலிருந்து செலுத்தவும்",
+      "bn": "যেখান থেকে টাকা দেবেন"
+    },
+    "pay.confirm_note": {
+      "screen": "pay_bill",
+      "en": "You will pay {amount} to {payee}.",
+      "hi": "आप {payee} को {amount} का भुगतान करेंगे।",
+      "ta": "நீங்கள் {payee} க்கு {amount} செலுத்துவீர்கள்.",
+      "bn": "আপনি {payee}-কে টাকা দেবেন।"
+    },
+    "pay.cta": {
+      "screen": "pay_bill",
+      "en": "Pay now",
+      "hi": "अभी भुगतान करें",
+      "ta": "இப்போது செலுத்துங்கள்",
+      "bn": "এখনই পেমেন্ট করুন"
+    },
+    "kyc.title": {
+      "screen": "kyc",
+      "en": "Verify your identity",
+      "hi": "अपनी पहचान सत्यापित करें",
+      "ta": "உங்கள் அடையாளத்தைச் சரிபார்க்கவும்",
+      "bn": "আপনার পরিচয় যাচাই করুন"
+    },
+    "kyc.subtitle": {
+      "screen": "kyc",
+      "en": "We need a few details to keep your account safe.",
+      "hi": "आपके खाते को सुरक्षित रखने के लिए हमें कुछ जानकारी चाहिए।",
+      "ta": "உங்கள் கணக்கைப் பாதுகாப்பாக வைத்திருக்க எங்களுக்குச் சில விவரங்கள் தேவை.",
+      "bn": "আপনার অ্যাকাউন্ট সুরক্ষিত রাখতে আমাদের কিছু তথ্য দরকার।"
+    },
+    "kyc.upload_id": {
+      "screen": "kyc",
+      "en": "Upload a photo ID",
+      "hi": "फ़ोटो पहचान पत्‌र अपलोड करें",
+      "ta": "புகைப்பட அடையாள அட்டையைப் பதிவேற்றவும்",
+      "bn": "ছবিসহ পরিচয়পত্র আপলোড করুন"
+    },
+    "kyc.error_blurry": {
+      "screen": "kyc",
+      "en": "The photo is blurry. Please take it again in good light.",
+      "hi": "फ़ोटो धुंधली है। कृपया अच्छी रोशनी में दोबारा लें।",
+      "ta": "புகைப்படம் மங்கலாக உள்ளது. நல்ல வெளிச்சத்தில் மீண்டும் எடுக்கவும்.",
+      "bn": "The photo is blurry. Please take it again in good light."
+    },
+    "kyc.cta": {
+      "screen": "kyc",
+      "en": "Continue",
+      "hi": "जारी रखें",
+      "ta": "தொடரவும்",
+      "bn": "চালিয়ে যান"
+    },
+    "settings.title": {
+      "screen": "settings",
+      "en": "Settings",
+      "hi": "सेटिंग्स",
+      "ta": "அமைப்புகள்",
+      "bn": "সেটিংস"
+    },
+    "settings.notifications": {
+      "screen": "settings",
+      "en": "Notifications",
+      "hi": "सूचनाएँ",
+      "ta": "அறிவிப்புகள்",
+      "bn": "নোটিফিকেশন"
+    },
+    "settings.linked_accounts": {
+      "screen": "settings",
+      "en": "Linked bank accounts",
+      "hi": "जुड़े हुए बैंक खाते",
+      "ta": "இணைக்கப்பட்ட வங்கிக் கணக்குகள்",
+      "bn": "যুক্ত ব্যাংক অ্যাকাউন্ট"
+    },
+    "settings.security": {
+      "screen": "settings",
+      "en": "Security and privacy",
+      "hi": "सुरक्षा और गोपनीयता",
+      "ta": "பாதுகாப்பு மற்றும் தனியுரிமை",
+      "bn": "নিরাপত্তা ও গোপনীয়তা"
+    },
+    "settings.language": {
+      "screen": "settings",
+      "en": "Language",
+      "hi": "भाषा",
+      "ta": "மொழி",
+      "bn": "ভাষা"
+    },
+    "settings.logout": {
+      "screen": "settings",
+      "en": "Log out",
+      "hi": "लॉग आउट करें",
+      "ta": "வெளியேறு",
+      "bn": "লগ আউট"
+    },
+    "notif.title": {
+      "screen": "notifications",
+      "en": "Notifications",
+      "hi": "सूचनाएँ",
+      "ta": "அறிவிப்புகள்",
+      "bn": "নোটিফিকেশন"
+    },
+    "notif.bill_reminder": {
+      "screen": "notifications",
+      "en": "Your electricity bill is due in 3 days.",
+      "hi": "आपका बिजली का बिल 3 दिनों में देय है।",
+      "ta": "உங்கள் மின்சாரக் கட்டணம் 3 நாட்களில் செலுத்தப்பட வேண்டும்.",
+      "bn": "আপনার বিদ্যুতের বিল 3 দিনের মধ্যে দিতে হবে।"
+    },
+    "notif.budget_alert": {
+      "screen": "notifications",
+      "en": "You have used 80% of your food budget.",
+      "hi": "आपने अपने खाने के बजट का 80% इस्तेमाल कर लिया है।",
+      "ta": "உங்கள் உணவு பட்ஜெட்டில் 80% பயன்படுத்திவிட்டீர்கள்.",
+      "bn": "আপনি খাবারের বাজেটের 80% ব্যবহার করেছেন।"
+    },
+    "notif.payment_success": {
+      "screen": "notifications",
+      "en": "Payment of {amount} was successful.",
+      "hi": "{amount} का भुगतान सफल रहा।",
+      "ta": "{amount} செலுத்துதல் வெற்றிகரமாக முடிந்தது.",
+      "bn": "{amount} পেমেন্ট সফল হয়েছে।"
+    },
+    "notif.mark_all_read": {
+      "screen": "notifications",
+      "en": "Mark all as read",
+      "hi": "सभी को पढ़ा हुआ मार्क करें",
+      "ta": "அனைத்தையும் படித்ததாகக் குறிக்கவும்",
+      "bn": "সব পড়া হয়েছে চিহ্নিত করুন"
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "description": "Every bug planted in the Pocketwise demo. 6 screens x 3 languages = 18 screen-language pairs; 8 carry one bug each, 10 are clean. 'planted_in' says whether the bug lives in strings.json or must be drawn in Figma.",
+  "clean_pairs": [
+    "onboarding__hi", "onboarding__bn",
+    "home__hi", "home__bn",
+    "pay_bill__ta",
+    "kyc__ta",
+    "settings__ta", "settings__bn",
+    "notifications__hi", "notifications__ta"
+  ],
+  "bugs": [
+    {
+      "id": "B1",
+      "pair": "pay_bill__hi",
+      "string_key": "pay.cta",
+      "defect": "clipped_marks",
+      "planted_in": "figma",
+      "how": "Fixed-height text frame on the Pay now button with clip content on; cut the top of the vowel marks in करें and the bottom of the u-sign in भुगतान",
+      "caught_by": "vision",
+      "expected_tier": "confirmed",
+      "severity": "high"
+    },
+    {
+      "id": "B2",
+      "pair": "onboarding__ta",
+      "string_key": "onboarding.title",
+      "defect": "missing_glyphs",
+      "planted_in": "figma",
+      "how": "Replace 4 to 6 Tamil characters in the title with drawn empty rectangles of glyph size (Figma substitutes fonts, so draw them)",
+      "caught_by": "vision",
+      "expected_tier": "confirmed",
+      "severity": "high"
+    },
+    {
+      "id": "B3",
+      "pair": "settings__hi",
+      "string_key": "settings.security",
+      "defect": "truncation",
+      "planted_in": "figma",
+      "how": "Fixed-width text with ellipsis so the row reads सुरक्षा और गोप…",
+      "caught_by": "vision",
+      "expected_tier": "confirmed",
+      "severity": "medium"
+    },
+    {
+      "id": "B4",
+      "pair": "notifications__bn",
+      "string_key": "notif.budget_alert",
+      "defect": "overlap",
+      "planted_in": "figma",
+      "how": "Let the second line of the alert run under the trailing icon",
+      "caught_by": "vision",
+      "expected_tier": "confirmed",
+      "severity": "medium"
+    },
+    {
+      "id": "B5",
+      "pair": "kyc__bn",
+      "string_key": "kyc.error_blurry",
+      "defect": "untranslated",
+      "planted_in": "strings.json",
+      "how": "The Bengali value is the English sentence",
+      "caught_by": "rule",
+      "expected_tier": "confirmed",
+      "severity": "medium"
+    },
+    {
+      "id": "B6",
+      "pair": "home__ta",
+      "string_key": "home.budget_left",
+      "defect": "wrong_script",
+      "planted_in": "strings.json",
+      "how": "The Devanagari word बजट replaces the Tamil word for budget",
+      "caught_by": "rule",
+      "expected_tier": "confirmed",
+      "severity": "high"
+    },
+    {
+      "id": "B7",
+      "pair": "pay_bill__bn",
+      "string_key": "pay.confirm_note",
+      "defect": "placeholder_mismatch",
+      "planted_in": "strings.json",
+      "how": "{amount} is missing from the Bengali string, so the payment confirmation never says how much",
+      "caught_by": "rule",
+      "expected_tier": "confirmed",
+      "severity": "high"
+    },
+    {
+      "id": "B8",
+      "pair": "kyc__hi",
+      "string_key": "kyc.upload_id",
+      "defect": "broken_conjunct",
+      "planted_in": "strings.json",
+      "how": "A zero-width non-joiner (U+200C) inside पत्र breaks the conjunct, so it renders with a visible halant. Paste the string from strings.json into Figma as-is and it will render broken.",
+      "caught_by": "vision",
+      "expected_tier": "needs_human_look",
+      "severity": "medium"
+    }
+  ]
+}

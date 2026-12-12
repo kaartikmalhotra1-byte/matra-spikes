@@ -1,0 +1,115 @@
+/*
+ * Design tokens for the landing page only, from Figma Variables
+ * (node 8:10745, "Matra - Stripe Event"). The product's global tokens
+ * are not set up yet elsewhere in the app, so these are scoped to
+ * `.root` and must not leak outside components/landing.
+ */
+.root {
+  --matra-bg-canvas: #fafaf8;
+  --matra-bg-surface: #ffffff;
+  --matra-bg-subtle: #f3f2ef;
+  --matra-border-default: #e4e2dd;
+  --matra-text-primary: #2b2a28;
+  --matra-text-secondary: #5f5c56;
+  --matra-text-muted: #8a867e;
+  --matra-accent: #3043d0;
+  --matra-accent-subtle: #eceefc;
+  --matra-text-white: #ffffff;
+
+  --matra-font-latin: "Anek Latin", ui-sans-serif, system-ui, sans-serif;
+  --matra-font-devanagari: "Anek Devanagari", "Anek Latin", ui-sans-serif,
+    system-ui, sans-serif;
+  --matra-font-bangla: "Anek Bangla", "Anek Latin", ui-sans-serif, system-ui,
+    sans-serif;
+  --matra-font-tamil: "Anek Tamil", "Anek Latin", ui-sans-serif, system-ui,
+    sans-serif;
+
+  background: var(--matra-bg-canvas);
+  color: var(--matra-text-primary);
+  font-family: var(--matra-font-latin);
+}
+
+/* Indic strings get extra line height so conjuncts and matras never clip. */
+.root :global([lang="hi"]),
+.root :global([lang="ta"]),
+.root :global([lang="bn"]) {
+  line-height: 1.75;
+}
+
+.root :global([lang="hi"]) {
+  font-family: var(--matra-font-devanagari);
+}
+
+.root :global([lang="ta"]) {
+  font-family: var(--matra-font-tamil);
+}
+
+.root :global([lang="bn"]) {
+  font-family: var(--matra-font-bangla);
+}
+
+/* Type styles, from Figma text styles + this task's explicit overrides. */
+
+.wordmark {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 610;
+  font-stretch: 98%;
+  letter-spacing: 0.01em;
+}
+
+.eyebrow {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+}
+
+.displayHeadline {
+  font-size: 40px;
+  line-height: 48px;
+  font-weight: 560;
+  font-stretch: 90%;
+  letter-spacing: -0.01em;
+}
+
+.heroDevanagari {
+  font-size: 72px;
+  /* Overrides the [lang="hi"] 1.75 wrapping rule above: this is one
+     short display line, not wrapped body copy, so it uses Figma's own
+     120px leading instead. */
+  line-height: 1 !important;
+  font-weight: 560;
+  font-stretch: 90%;
+  letter-spacing: -0.01em;
+}
+
+.subheading {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 400;
+}
+
+.buttonLabel {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+}
+
+.stepCaption {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+}
+
+.footerLabel {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.bannerText {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}

@@ -120,7 +120,7 @@ The browser sends one request per screen-language pair, three at a time. Each re
    - Untranslated: translation equals the English, or more than half its letters are Latin. Severity medium.
    - Placeholder parity: every `{variable}` in the English appears in the translation. Severity high.
    - Broken conjunct (Devanagari only): a zero-width non-joiner U+200C directly after a virama U+094D. Tier: needs a human look. Severity medium.
-3. **Vision check.** sharp: resize to at most 1600 px wide; overlay an 8-column by 16-row grid labelled A1 to H16 with a halo. Two calls with the two prompts in `lib/prompts.ts` (copy them from the vision spike), JSON schema output. Confirmed = both passes agree on type with an overlapping cell; one pass with confidence ≥ 0.5 = human; otherwise withheld.
+3. **Vision check.** sharp: resize to at most 1600 px wide; overlay an 8-column by 16-row grid labelled A1 to H16 with a halo. Two calls with the two prompts in `lib/prompts.ts` (copy them from the vision spike), JSON schema output (Anthropic: tool or JSON output; Gemini: `responseMimeType: application/json` with `responseSchema`). If the provider's rate limit is low (free tiers), run checks one at a time and make the second pass optional behind `VISION_PASSES=1|2`; with one pass, a vision finding at confidence 0.8 or above counts as confirmed. Confirmed = both passes agree on type with an overlapping cell; one pass with confidence ≥ 0.5 = human; otherwise withheld.
 4. **Evidence.** For each finding with cells, crop the union of cells plus 24 px from the un-gridded image; upload to Vercel Blob. Rule findings without a visual location use the string as evidence.
 5. **Severity.** Defaults by type (high: clipped marks, missing glyphs, wrong script, placeholder mismatch; medium: truncation, overlap, untranslated, broken conjunct), raised to high when the string key contains `cta`, `pay` or `amount`.
 6. **Save** the check and findings, then insert a `check_debit` ledger entry (−price) and mark the check billable. If anything fails before the report is saved: status `not_checked`, no ledger entry.
@@ -166,7 +166,7 @@ Read each Figma frame through the Figma MCP when its link is given. Tokens come 
 
 ## 7. Environment variables
 
-`STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `STRIPE_PRICE_ID`, `STRIPE_METER_EVENT_NAME`, `ANTHROPIC_API_KEY` (or `OPENAI_API_KEY`), `MODEL_ID`, `DATABASE_URL`, `BLOB_READ_WRITE_TOKEN`, `NEXT_PUBLIC_APP_URL`.
+`STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `STRIPE_PRICE_ID`, `STRIPE_METER_EVENT_NAME`, `VISION_PROVIDER` (`anthropic` or `gemini`), `ANTHROPIC_API_KEY` or `GEMINI_API_KEY`, `MODEL_ID`, `DATABASE_URL`, `BLOB_READ_WRITE_TOKEN`, `NEXT_PUBLIC_APP_URL`.
 
 ---
 

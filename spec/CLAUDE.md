@@ -4,7 +4,7 @@ Matra checks translated app screens in Hindi, Tamil and Bengali for rendering an
 
 ## Stack
 
-Next.js (App Router, TypeScript) on Vercel · Tailwind with CSS variables from the Figma Variables · Motion (framer-motion) · Neon Postgres with Drizzle · Vercel Blob · sharp · Anthropic SDK (or OpenAI) behind one adapter · stripe-node.
+Next.js (App Router, TypeScript) on Vercel · Tailwind with CSS variables from the Figma Variables · Motion (framer-motion) · Neon Postgres with Drizzle · Vercel Blob · sharp · a vision model behind one adapter (Anthropic, or Google Gemini via @google/genai, chosen by env var) · stripe-node.
 
 ## Rules that are not negotiable
 

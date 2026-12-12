@@ -40,6 +40,11 @@ export function HowItWorks() {
       className="px-6 pt-10 pb-16 sm:px-10 lg:px-20 lg:pt-14 lg:pb-24"
     >
       <div className="mx-auto flex max-w-[1280px] flex-col gap-8 lg:gap-14">
+        <div
+          className="w-full border-t"
+          style={{ borderColor: "var(--matra-border-default)" }}
+        />
+
         <div className="flex flex-col gap-2">
           <h2
             className={styles.displayHeadline}
@@ -55,11 +60,6 @@ export function HowItWorks() {
             due to different line heights &amp; more.
           </p>
         </div>
-
-        <div
-          className="w-full border-t"
-          style={{ borderColor: "var(--matra-border-default)" }}
-        />
 
         {/* Figma (node 16:11829) lays these out as a flat flex row —
             4 fixed 240x240 icon columns and 3 small arrow connectors,

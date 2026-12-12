@@ -9,34 +9,34 @@ import type { Lang, ScreenId } from "@/lib/types";
 //
 // Vision checks (clipped marks, missing glyphs, truncation, overlap — the
 // four bugs planted directly in Figma, not in strings.json) are not run
-// here: there's no DATABASE_URL/BLOB_READ_WRITE_TOKEN in this environment
-// and no rendered screen images to grid-overlay and send to a vision model
-// yet. Per the build order's own fallback ("ship rules plus one vision
-// pass and stop adding features"), this ships the rule pass, which is a
-// genuine implementation of section 5 step 2 against the real data/strings.json
-// content (it independently finds exactly bugs B5-B8 from data/answer_key.json,
-// nothing else). Vision is a follow-up, not faked here.
+// here: there are no rendered screen images to grid-overlay and send to a
+// vision model. Per the build order's own fallback ("ship rules plus one
+// vision pass and stop adding features"), this ships the rule pass, which
+// is a genuine implementation of section 5 step 2 against the real
+// data/strings.json content (it independently finds exactly bugs B5-B8
+// from data/answer_key.json, nothing else). Vision is a follow-up, not
+// faked here.
 export async function POST(req: Request) {
   const body = (await req.json()) as {
     runId: string;
     screen: ScreenId;
     lang: Lang;
   };
-  const run = db.runs.get(body.runId);
+  const run = await db.runs.get(body.runId);
   if (!run) return NextResponse.json({ error: "run not found" }, { status: 404 });
-  const ws = db.workspaces.get(run.workspaceId);
+  const ws = await db.workspaces.get(run.workspaceId);
   if (!ws) return NextResponse.json({ error: "workspace not found" }, { status: 404 });
 
   // 1. Cap check.
-  const ledger = db.ledger.listByWorkspace(ws.id);
+  const ledger = await db.ledger.listByWorkspace(ws.id);
   const spentCents = -ledger
     .filter((e) => e.type === "check_debit" && e.runId === run.id)
     .reduce((sum, e) => sum + e.amountCents, 0);
-  const alreadyChecked = db.checks.listByRun(run.id).length;
+  const alreadyChecked = (await db.checks.listByRun(run.id)).length;
   const { perUnitCents } = priceUnits(ws.priorUnits + alreadyChecked, 1);
   const thisCheckPrice = perUnitCents[0];
   if (spentCents + thisCheckPrice > run.capCents) {
-    db.runs.update(run.id, { status: "paused_at_cap" });
+    await db.runs.update(run.id, { status: "paused_at_cap" });
     return NextResponse.json({ status: "paused_at_cap" });
   }
 
@@ -52,7 +52,7 @@ export async function POST(req: Request) {
   // 6. Save the check and findings, then debit the ledger and mark billable.
   // No evidence, no charge: a rule finding's evidence is the string itself,
   // which always exists, so every check here is billable once saved.
-  const check = db.checks.create({
+  const check = await db.checks.create({
     id: checkId,
     runId: run.id,
     screen: body.screen,
@@ -67,27 +67,29 @@ export async function POST(req: Request) {
     createdAt: new Date().toISOString(),
   });
 
-  const findings = ruleFindings.map((rf) =>
-    db.findings.create({
-      id: newId("find"),
-      checkId: check.id,
-      source: "rule" as const,
-      type: rf.type,
-      tier: rf.tier,
-      severity: rf.severity,
-      cells: [],
-      stringKey: rf.stringKey,
-      textSeen: rf.textSeen,
-      explanation: rf.explanation,
-      fixHint: rf.fixHint,
-      confidence: 1,
-      evidenceUrl: null,
-      disputedAt: null,
-      createdAt: new Date().toISOString(),
-    })
+  const findings = await Promise.all(
+    ruleFindings.map((rf) =>
+      db.findings.create({
+        id: newId("find"),
+        checkId: check.id,
+        source: "rule" as const,
+        type: rf.type,
+        tier: rf.tier,
+        severity: rf.severity,
+        cells: [],
+        stringKey: rf.stringKey,
+        textSeen: rf.textSeen,
+        explanation: rf.explanation,
+        fixHint: rf.fixHint,
+        confidence: 1,
+        evidenceUrl: null,
+        disputedAt: null,
+        createdAt: new Date().toISOString(),
+      })
+    )
   );
 
-  db.ledger.create({
+  await db.ledger.create({
     id: newId("led"),
     workspaceId: ws.id,
     runId: run.id,

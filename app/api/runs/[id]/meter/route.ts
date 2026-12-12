@@ -7,21 +7,26 @@ import { stripe, STRIPE_METER_EVENT_NAME } from "@/lib/stripe";
 // meter, and checks run in parallel) — never one event per check.
 export async function POST(_req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const run = db.runs.get(id);
+  const run = await db.runs.get(id);
   if (!run) return NextResponse.json({ error: "run not found" }, { status: 404 });
-  const ws = db.workspaces.get(run.workspaceId);
+  const ws = await db.workspaces.get(run.workspaceId);
   if (!ws?.stripeCustomerId) return NextResponse.json({ error: "workspace not found" }, { status: 404 });
 
-  const billableChecks = db.checks.listByRun(run.id).filter((c) => c.billable).length;
+  const billableChecks = (await db.checks.listByRun(run.id)).filter((c) => c.billable).length;
 
-  const meterEvent = await stripe.billing.meterEvents.create({
-    event_name: STRIPE_METER_EVENT_NAME,
-    payload: { stripe_customer_id: ws.stripeCustomerId, value: String(billableChecks) },
-    identifier: `run_${run.id}`,
-  });
+  try {
+    const meterEvent = await stripe.billing.meterEvents.create({
+      event_name: STRIPE_METER_EVENT_NAME,
+      payload: { stripe_customer_id: ws.stripeCustomerId, value: String(billableChecks) },
+      identifier: `run_${run.id}`,
+    });
 
-  db.runs.update(run.id, { meterEventId: meterEvent.identifier, status: "done" });
-  db.workspaces.update(ws.id, { priorUnits: ws.priorUnits + billableChecks });
+    await db.runs.update(run.id, { meterEventId: meterEvent.identifier, status: "done" });
+    await db.workspaces.update(ws.id, { priorUnits: ws.priorUnits + billableChecks });
 
-  return NextResponse.json({ meterEventId: meterEvent.identifier, billableChecks });
+    return NextResponse.json({ meterEventId: meterEvent.identifier, billableChecks });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Could not meter this run with Stripe.";
+    return NextResponse.json({ error: message }, { status: 502 });
+  }
 }

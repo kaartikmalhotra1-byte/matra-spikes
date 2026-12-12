@@ -16,6 +16,7 @@ export interface Workspace {
   stripeSubscriptionId: string | null;
   paymentMethodId: string | null;
   priorUnits: number;
+  activationError: string | null;
   createdAt: string;
 }
 

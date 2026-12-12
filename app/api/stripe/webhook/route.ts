@@ -18,16 +18,15 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: `signature verification failed: ${err}` }, { status: 400 });
     }
   } else {
-    // No real webhook secret registered in this environment (needs a public
-    // Vercel URL to register with Stripe). Dev/demo fallback only: accept
+    // No real webhook secret configured. Dev/demo fallback only: accept
     // the raw event body unverified. Never do this with a real secret set.
     event = JSON.parse(body) as Stripe.Event;
   }
 
-  if (db.stripeEvents.seen(event.id)) {
+  if (await db.stripeEvents.seen(event.id)) {
     return NextResponse.json({ received: true, duplicate: true });
   }
-  db.stripeEvents.log({
+  await db.stripeEvents.log({
     id: event.id,
     type: event.type,
     payload: event.data.object,
@@ -39,40 +38,49 @@ export async function POST(req: Request) {
     const session = event.data.object as Stripe.Checkout.Session;
     if (session.mode === "setup" && session.customer) {
       const customerId = session.customer as string;
-      const ws = db.workspaces.findByCustomerId(customerId);
+      const ws = await db.workspaces.findByCustomerId(customerId);
       if (ws) {
-        const setupIntentId = session.setup_intent as string;
-        const setupIntent = await stripe.setupIntents.retrieve(setupIntentId);
-        const paymentMethodId = setupIntent.payment_method as string;
+        try {
+          const setupIntentId = session.setup_intent as string;
+          const setupIntent = await stripe.setupIntents.retrieve(setupIntentId);
+          const paymentMethodId = setupIntent.payment_method as string;
 
-        await stripe.customers.update(customerId, {
-          invoice_settings: { default_payment_method: paymentMethodId },
-        });
-
-        const subscription = await stripe.subscriptions.create({
-          customer: customerId,
-          items: [{ price: STRIPE_PRICE_ID }],
-          description: "Matra screen checks: export of services",
-          collection_method: "charge_automatically",
-          currency: "usd",
-        });
-
-        let priorUnits = ws.priorUnits;
-        if (ws.isDemo) {
-          await stripe.billing.meterEvents.create({
-            event_name: STRIPE_METER_EVENT_NAME,
-            payload: { stripe_customer_id: customerId, value: "490" },
-            identifier: `seed_${ws.id}`,
+          await stripe.customers.update(customerId, {
+            invoice_settings: { default_payment_method: paymentMethodId },
           });
-          priorUnits = 490;
-        }
 
-        db.workspaces.update(ws.id, {
-          status: "active",
-          stripeSubscriptionId: subscription.id,
-          paymentMethodId,
-          priorUnits,
-        });
+          const subscription = await stripe.subscriptions.create({
+            customer: customerId,
+            items: [{ price: STRIPE_PRICE_ID }],
+            description: "Matra screen checks: export of services",
+            collection_method: "charge_automatically",
+            currency: "usd",
+          });
+
+          let priorUnits = ws.priorUnits;
+          if (ws.isDemo) {
+            await stripe.billing.meterEvents.create({
+              event_name: STRIPE_METER_EVENT_NAME,
+              payload: { stripe_customer_id: customerId, value: "490" },
+              identifier: `seed_${ws.id}`,
+            });
+            priorUnits = 490;
+          }
+
+          await db.workspaces.update(ws.id, {
+            status: "active",
+            stripeSubscriptionId: subscription.id,
+            paymentMethodId,
+            priorUnits,
+          });
+        } catch (err) {
+          // Never fail silently: record the real error where the activation
+          // poller (GET /api/w/[ws]) and the UI can see it, and return 500
+          // so Stripe retries the webhook.
+          const message = err instanceof Error ? err.message : "Activation failed.";
+          await db.workspaces.update(ws.id, { activationError: message });
+          return NextResponse.json({ error: message }, { status: 500 });
+        }
       }
     }
   }

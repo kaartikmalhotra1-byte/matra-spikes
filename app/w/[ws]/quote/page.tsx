@@ -5,7 +5,7 @@ import { QuoteForm } from "./QuoteForm";
 
 export default async function QuotePage({ params }: { params: Promise<{ ws: string }> }) {
   const { ws } = await params;
-  const workspace = db.workspaces.get(ws);
+  const workspace = await db.workspaces.get(ws);
   if (!workspace) notFound();
 
   return (

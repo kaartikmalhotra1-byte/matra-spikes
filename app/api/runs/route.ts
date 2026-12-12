@@ -10,7 +10,7 @@ export async function POST(req: Request) {
     screens: ScreenId[];
     languages: Lang[];
   };
-  const ws = db.workspaces.get(body.workspaceId);
+  const ws = await db.workspaces.get(body.workspaceId);
   if (!ws) return NextResponse.json({ error: "workspace not found" }, { status: 404 });
 
   const quotedChecks = body.screens.length * body.languages.length;
@@ -18,7 +18,7 @@ export async function POST(req: Request) {
   // Cap = quote x 1.1, rounded up to the next 10 cents.
   const capCents = Math.ceil((quoteCents * 1.1) / 10) * 10;
 
-  const run = db.runs.create({
+  const run = await db.runs.create({
     id: newId("run"),
     workspaceId: ws.id,
     status: "quoted",
@@ -31,7 +31,7 @@ export async function POST(req: Request) {
     createdAt: new Date().toISOString(),
   });
 
-  db.ledger.create({
+  await db.ledger.create({
     id: newId("led"),
     workspaceId: ws.id,
     runId: run.id,

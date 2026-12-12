@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { assetPath } from "./assetPath";
 import styles from "./tokens.module.css";
+import { TrySampleButton } from "./TrySampleButton";
 
 export function Hero() {
   return (
@@ -34,17 +34,7 @@ export function Hero() {
           </div>
 
           <div className="flex w-full flex-col gap-4 sm:w-auto sm:flex-row">
-            {/* TODO: /api/demo/start does not exist yet (owned by the
-                Stripe-loop session). Once it does, POST to it and redirect
-                to /w/{id}/quote instead of this static link. Link (not a
-                plain <a>) because a raw href doesn't pick up basePath on
-                the GitHub Pages build and 404s under /matra-spikes/. */}
-            <Link
-              href="/demo"
-              className={`${styles.buttonLabel} ${styles.btnPrimary} inline-flex h-12 w-full items-center justify-center whitespace-nowrap rounded-lg px-8 text-center sm:w-auto`}
-            >
-              Try with the Pocketwise sample
-            </Link>
+            <TrySampleButton />
             <a
               href="#how-it-works"
               className={`${styles.buttonLabel} ${styles.btnSecondary} inline-flex h-12 w-full items-center justify-center whitespace-nowrap rounded-lg px-8 text-center sm:w-auto`}

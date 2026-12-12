@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/*
+ * Shared design tokens (spec/BUILD_SPEC.md section 6 "Default tokens"),
+ * available to every route. components/landing/tokens.module.css scopes
+ * the same accent/bg/text set to `.root` for the landing page specifically;
+ * these are the same values plus the ones landing didn't need
+ * (marker/danger/warning/success), unscoped for the rest of the app.
+ */
+:root {
+  --matra-bg-canvas: #fafaf8;
+  --matra-bg-surface: #ffffff;
+  --matra-bg-subtle: #f3f2ef;
+  --matra-border-default: #e4e2dd;
+  --matra-text-primary: #2b2a28;
+  --matra-text-secondary: #5f5c56;
+  --matra-text-muted: #8a867e;
+  --matra-accent: #3043d0;
+  --matra-accent-pressed: #2130a0;
+  --matra-accent-subtle: #eceefc;
+  --matra-text-white: #ffffff;
+  --matra-marker: #d4147f;
+  --matra-danger: #b42318;
+  --matra-danger-bg: #fdecea;
+  --matra-warning: #93540a;
+  --matra-warning-bg: #fdf3e1;
+  --matra-success: #1b6e45;
+  --matra-success-bg: #e8f4ec;
+
+  --matra-font-latin: "Anek Latin", ui-sans-serif, system-ui, sans-serif;
+  --matra-font-devanagari: "Anek Devanagari", "Anek Latin", ui-sans-serif, system-ui, sans-serif;
+  --matra-font-bangla: "Anek Bangla", "Anek Latin", ui-sans-serif, system-ui, sans-serif;
+  --matra-font-tamil: "Anek Tamil", "Anek Latin", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Never truncate Indic text: every Indic string carries a lang attribute. */
+[lang="hi"],
+[lang="ta"],
+[lang="bn"] {
+  line-height: 1.75;
+}
+[lang="hi"] {
+  font-family: var(--matra-font-devanagari);
+}
+[lang="ta"] {
+  font-family: var(--matra-font-tamil);
+}
+[lang="bn"] {
+  font-family: var(--matra-font-bangla);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--matra-bg-canvas);
+  color: var(--matra-text-primary);
+  font-family: var(--matra-font-latin);
+}

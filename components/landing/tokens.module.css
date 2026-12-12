@@ -94,6 +94,20 @@
   font-weight: 500;
 }
 
+/* Display/28-SemiBold and Body/16-Regular — demo page (node 8:10786) only. */
+.pageHeading {
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.28px;
+}
+
+.pageSubheading {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+}
+
 .footerLabel {
   font-size: 12px;
   line-height: 16px;
@@ -139,5 +153,21 @@
 
 .btnSecondary:active {
   background: var(--matra-accent-subtle);
+  color: var(--matra-text-primary);
+}
+
+/* Medium/Tertiary (node 7:10744): no fill in any state, text colour steps
+   from muted -> secondary -> primary as emphasis increases. */
+.btnTertiary {
+  background: transparent;
+  color: var(--matra-text-muted);
+  transition: color 120ms ease;
+}
+
+.btnTertiary:hover {
+  color: var(--matra-text-secondary);
+}
+
+.btnTertiary:active {
   color: var(--matra-text-primary);
 }

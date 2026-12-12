@@ -38,21 +38,13 @@ export function Hero() {
                 to /w/{id}/quote instead of this static link. */}
             <a
               href="/demo"
-              className={`${styles.buttonLabel} inline-flex h-12 w-full items-center justify-center whitespace-nowrap rounded-lg px-8 text-center transition-opacity hover:opacity-90 sm:w-auto`}
-              style={{
-                background: "var(--matra-accent)",
-                color: "var(--matra-text-white)",
-              }}
+              className={`${styles.buttonLabel} ${styles.btnPrimary} ${styles.btnElevated} inline-flex h-12 w-full items-center justify-center whitespace-nowrap rounded-lg px-8 text-center sm:w-auto`}
             >
               Try with the Pocketwise sample
             </a>
             <a
               href="#how-it-works"
-              className={`${styles.buttonLabel} inline-flex h-12 w-full items-center justify-center whitespace-nowrap rounded-lg px-8 text-center transition-opacity hover:opacity-80 sm:w-auto`}
-              style={{
-                background: "var(--matra-bg-subtle)",
-                color: "var(--matra-text-primary)",
-              }}
+              className={`${styles.buttonLabel} ${styles.btnSecondary} ${styles.btnElevated} inline-flex h-12 w-full items-center justify-center whitespace-nowrap rounded-lg px-8 text-center sm:w-auto`}
             >
               Know more
             </a>

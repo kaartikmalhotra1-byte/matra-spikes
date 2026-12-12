@@ -13,6 +13,7 @@
   --matra-text-secondary: #5f5c56;
   --matra-text-muted: #8a867e;
   --matra-accent: #3043d0;
+  --matra-accent-pressed: #2130a0;
   --matra-accent-subtle: #eceefc;
   --matra-text-white: #ffffff;
 
@@ -101,4 +102,46 @@
   font-size: 14px;
   line-height: 20px;
   font-weight: 500;
+}
+
+/*
+ * Button states, from the Button component set (node 7:10744): Medium /
+ * Primary and Medium / Secondary, Enabled/Hover/Pressed. Hover keeps the
+ * same background and adds the design system's shared elevation shadow;
+ * pressed swaps to a distinct background per variant.
+ */
+.btnElevated:hover {
+  box-shadow:
+    0 7px 7.5px rgba(138, 134, 126, 0.102),
+    0 28px 14px rgba(138, 134, 126, 0.09),
+    0 63px 19px rgba(138, 134, 126, 0.051),
+    0 113px 22.5px rgba(138, 134, 126, 0.012);
+}
+
+.btnPrimary,
+.btnSecondary {
+  transition:
+    background-color 120ms ease,
+    color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.btnPrimary {
+  background: var(--matra-accent);
+  color: var(--matra-text-white);
+}
+
+.btnPrimary:active {
+  background: var(--matra-accent-pressed);
+  color: var(--matra-text-muted);
+}
+
+.btnSecondary {
+  background: var(--matra-border-default);
+  color: var(--matra-text-primary);
+}
+
+.btnSecondary:active {
+  background: var(--matra-accent-subtle);
+  color: var(--matra-text-primary);
 }

@@ -12,9 +12,9 @@ export async function GET(_req: Request, { params }: { params: Promise<{ ws: str
   const liveSpendCents = -ledger
     .filter((e) => e.type === "check_debit")
     .reduce((sum, e) => sum + e.amountCents, 0);
-  const creditsCents = ledger
-    .filter((e) => e.type === "dispute_credit")
-    .reduce((sum, e) => sum + e.amountCents, 0);
+  const disputeEntries = ledger.filter((e) => e.type === "dispute_credit");
+  const creditsCents = disputeEntries.reduce((sum, e) => sum + e.amountCents, 0);
+  const disputedCount = disputeEntries.length;
   const capHeldCents = -ledger
     .filter((e) => e.type === "cap_hold")
     .reduce((sum, e) => sum + e.amountCents, 0);
@@ -56,6 +56,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ ws: str
     priorUnits: ws.priorUnits,
     liveSpendCents,
     creditsCents,
+    disputedCount,
     capRemainingCents,
     usageByLanguage,
     invoices,

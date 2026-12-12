@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { TestModeBanner } from "@/components/landing/TestModeBanner";
+import { AppHeader } from "@/components/app/AppHeader";
 import { db } from "@/lib/db";
 import { BillingClient } from "./BillingClient";
 
@@ -10,6 +11,7 @@ export default async function BillingPage({ params }: { params: Promise<{ ws: st
 
   return (
     <div className="flex min-h-screen flex-col">
+      <AppHeader />
       <TestModeBanner />
       <BillingClient workspaceId={workspace.id} />
     </div>

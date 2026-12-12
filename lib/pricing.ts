@@ -24,3 +24,31 @@ export function priceUnits(priorUnits: number, count: number): { totalCents: num
 export function formatUsd(cents: number): string {
   return `$${(cents / 100).toFixed(2)}`;
 }
+
+/** Group a run's per-check prices into contiguous same-rate bands, labeled
+ * by their actual check numbers (priorUnits+1..priorUnits+count), for the
+ * quote screen's "how it adds up" breakdown. Pure display grouping over
+ * the same numbers priceUnits() already computed — no pricing logic here. */
+export interface TierBand {
+  fromCheck: number;
+  toCheck: number;
+  count: number;
+  perUnitCents: number;
+  subtotalCents: number;
+}
+
+export function tierBands(priorUnits: number, perUnitCents: number[]): TierBand[] {
+  const bands: TierBand[] = [];
+  perUnitCents.forEach((cents, i) => {
+    const checkNumber = priorUnits + i + 1;
+    const last = bands[bands.length - 1];
+    if (last && last.perUnitCents === cents) {
+      last.toCheck = checkNumber;
+      last.count += 1;
+      last.subtotalCents += cents;
+    } else {
+      bands.push({ fromCheck: checkNumber, toCheck: checkNumber, count: 1, perUnitCents: cents, subtotalCents: cents });
+    }
+  });
+  return bands;
+}

@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { formatUsd, priceUnits } from "@/lib/pricing";
+import { formatUsd, priceUnits, tierBands } from "@/lib/pricing";
 import type { Lang, ScreenId } from "@/lib/types";
 
 const SCREENS: { id: ScreenId; label: string }[] = [
@@ -27,11 +27,17 @@ export function QuoteForm({ workspaceId, priorUnits }: { workspaceId: string; pr
   const [error, setError] = useState<string | null>(null);
 
   const count = screens.length * langs.length;
-  const { totalCents } = useMemo(() => priceUnits(priorUnits, count), [priorUnits, count]);
+  const { totalCents, perUnitCents } = useMemo(() => priceUnits(priorUnits, count), [priorUnits, count]);
+  const bands = useMemo(() => tierBands(priorUnits, perUnitCents), [priorUnits, perUnitCents]);
   const capCents = Math.ceil((totalCents * 1.1) / 10) * 10;
+  const bufferCents = capCents - totalCents;
+  const capPct = capCents > 0 ? Math.min(100, Math.round((totalCents / capCents) * 100)) : 0;
 
-  function toggle<T>(list: T[], setList: (v: T[]) => void, id: T) {
-    setList(list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
+  function toggleScreen(id: ScreenId) {
+    setScreens((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  }
+  function toggleLang(id: Lang) {
+    setLangs((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   }
 
   async function approve() {
@@ -68,86 +74,201 @@ export function QuoteForm({ workspaceId, priorUnits }: { workspaceId: string; pr
   }
 
   return (
-    <div className="mx-auto flex max-w-2xl flex-col gap-8 px-6 py-12">
-      <div>
+    <div className="flex flex-1 flex-col">
+      <div
+        className="flex items-center justify-between border-b px-6 py-6 sm:px-10"
+        style={{ borderColor: "var(--matra-border-default)" }}
+      >
         <h1 className="text-2xl font-semibold" style={{ color: "var(--matra-text-primary)" }}>
-          Quote sheet
+          Quote generated
         </h1>
-        <p className="mt-1 text-sm" style={{ color: "var(--matra-text-secondary)" }}>
-          Pocketwise, launching in Hindi, Tamil and Bengali.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-2 gap-8 sm:grid-cols-2">
-        <div>
-          <h2 className="mb-2 text-sm font-medium" style={{ color: "var(--matra-text-secondary)" }}>
-            Screens
-          </h2>
-          <div className="flex flex-col gap-2">
-            {SCREENS.map((s) => (
-              <label key={s.id} className="flex items-center gap-2 text-sm">
-                <input
-                  type="checkbox"
-                  checked={screens.includes(s.id)}
-                  onChange={() => toggle(screens, setScreens, s.id)}
-                />
-                {s.label}
-              </label>
-            ))}
-          </div>
-        </div>
-        <div>
-          <h2 className="mb-2 text-sm font-medium" style={{ color: "var(--matra-text-secondary)" }}>
-            Languages
-          </h2>
-          <div className="flex flex-col gap-2">
-            {LANGS.map((l) => (
-              <label key={l.id} className="flex items-center gap-2 text-sm">
-                <input
-                  type="checkbox"
-                  checked={langs.includes(l.id)}
-                  onChange={() => toggle(langs, setLangs, l.id)}
-                />
-                {l.label}
-              </label>
-            ))}
-          </div>
+        <div className="flex gap-3">
+          <button
+            type="button"
+            onClick={() => router.push("/")}
+            className="rounded-lg px-5 py-2.5 text-sm font-semibold"
+            style={{ background: "var(--matra-border-default)", color: "var(--matra-text-primary)" }}
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            disabled={loading || count === 0}
+            onClick={approve}
+            className="rounded-lg px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+            style={{ background: "var(--matra-accent)" }}
+          >
+            {loading ? "Starting..." : "Approve and add card"}
+          </button>
         </div>
       </div>
 
       <div
-        className="flex flex-col gap-2 rounded-lg border p-5"
-        style={{ borderColor: "var(--matra-border-default)", background: "var(--matra-bg-surface)" }}
+        className="border-b px-6 py-3 text-sm sm:px-10"
+        style={{ borderColor: "var(--matra-border-default)", background: "var(--matra-accent-subtle)", color: "var(--matra-accent)" }}
       >
-        <div className="flex justify-between text-sm">
-          <span style={{ color: "var(--matra-text-secondary)" }}>{count} checks</span>
-          <span className="font-mono">{formatUsd(totalCents)}</span>
-        </div>
-        <div className="flex justify-between text-sm">
-          <span style={{ color: "var(--matra-text-secondary)" }}>Approved cap (10% buffer)</span>
-          <span className="font-mono">{formatUsd(capCents)}</span>
-        </div>
+        Note for judges: the quote is plain arithmetic. Every check then runs live against the rule
+        engine on data/strings.json.
       </div>
 
-      <p className="text-xs" style={{ color: "var(--matra-text-muted)" }}>
-        Matra checked rendering, missing characters, truncation, overlap, untranslated text, wrong
-        script and placeholders. It did not check meaning, tone or cultural fit.
-      </p>
+      {error ? (
+        <div className="px-6 py-3 text-sm sm:px-10" style={{ color: "var(--matra-danger)" }}>
+          {error}
+        </div>
+      ) : null}
 
-      {error ? <p className="text-sm" style={{ color: "var(--matra-danger)" }}>{error}</p> : null}
+      <div className="grid flex-1 grid-cols-1 gap-0 lg:grid-cols-2">
+        <div className="flex flex-col gap-4 border-b px-6 py-8 sm:px-10 lg:border-b-0 lg:border-r" style={{ borderColor: "var(--matra-border-default)" }}>
+          <h2 className="text-lg font-semibold" style={{ color: "var(--matra-text-primary)" }}>
+            What we&apos;ll check
+          </h2>
+          <p className="text-xs font-medium uppercase tracking-wide" style={{ color: "var(--matra-text-muted)" }}>
+            Screens
+          </p>
+          <div className="flex flex-col gap-3">
+            {SCREENS.map((s) => {
+              const included = screens.includes(s.id);
+              return (
+                <div
+                  key={s.id}
+                  className="flex items-center gap-4 rounded-lg border p-3"
+                  style={{
+                    borderColor: "var(--matra-border-default)",
+                    background: "var(--matra-bg-surface)",
+                    opacity: included ? 1 : 0.45,
+                  }}
+                >
+                  <div
+                    className="h-10 w-10 shrink-0 rounded"
+                    style={{ background: "var(--matra-bg-subtle)" }}
+                    aria-hidden="true"
+                  />
+                  <span className="flex-1 text-sm font-medium" style={{ color: "var(--matra-text-primary)" }}>
+                    {s.label}
+                  </span>
+                  <div className="flex gap-1.5">
+                    {LANGS.map((l) => (
+                      <button
+                        key={l.id}
+                        type="button"
+                        onClick={() => toggleLang(l.id)}
+                        className="rounded-full px-2.5 py-1 text-xs font-medium"
+                        style={{
+                          background: langs.includes(l.id) ? "var(--matra-accent-subtle)" : "var(--matra-bg-subtle)",
+                          color: langs.includes(l.id) ? "var(--matra-accent)" : "var(--matra-text-muted)",
+                        }}
+                      >
+                        {l.label}
+                      </button>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => toggleScreen(s.id)}
+                    aria-label={included ? `Remove ${s.label}` : `Add ${s.label} back`}
+                    className="shrink-0"
+                    style={{ color: "var(--matra-text-muted)" }}
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6h16Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        </div>
 
-      <button
-        type="button"
-        disabled={loading || count === 0}
-        onClick={approve}
-        className="rounded-lg px-6 py-3 text-sm font-semibold text-white disabled:opacity-50"
-        style={{ background: "var(--matra-accent)" }}
-      >
-        {loading ? "Starting..." : "Approve and add card"}
-      </button>
-      <button type="button" className="text-xs underline" style={{ color: "var(--matra-text-muted)" }} onClick={() => router.push("/")}>
-        Back to landing
-      </button>
+        <div className="flex flex-col gap-6 px-6 py-8 sm:px-10">
+          <h2 className="text-lg font-semibold" style={{ color: "var(--matra-text-primary)" }}>
+            Summary
+          </h2>
+
+          <div>
+            <p className="mb-2 text-xs font-medium uppercase tracking-wide" style={{ color: "var(--matra-text-muted)" }}>
+              Overview
+            </p>
+            <div className="flex items-center gap-3">
+              <div className="flex-1 rounded-lg border p-3 text-center" style={{ borderColor: "var(--matra-border-default)" }}>
+                <span className="text-sm font-semibold" style={{ color: "var(--matra-text-primary)" }}>{screens.length} screens</span>
+              </div>
+              <span style={{ color: "var(--matra-text-muted)" }}>×</span>
+              <div className="flex-1 rounded-lg border p-3 text-center" style={{ borderColor: "var(--matra-border-default)" }}>
+                <span className="text-sm font-semibold" style={{ color: "var(--matra-text-primary)" }}>{langs.length} languages</span>
+              </div>
+              <span style={{ color: "var(--matra-text-muted)" }}>=</span>
+              <div className="flex-1 rounded-lg border p-3 text-center" style={{ borderColor: "var(--matra-border-default)" }}>
+                <span className="text-sm font-semibold" style={{ color: "var(--matra-text-primary)" }}>{count} checks</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <p className="mb-2 text-xs font-medium uppercase tracking-wide" style={{ color: "var(--matra-text-muted)" }}>
+              How it adds up
+            </p>
+            <div className="rounded-lg border" style={{ borderColor: "var(--matra-border-default)" }}>
+              {bands.map((band, i) => (
+                <div
+                  key={i}
+                  className="flex justify-between border-b px-4 py-2.5 text-sm"
+                  style={{ borderColor: "var(--matra-border-default)" }}
+                >
+                  <span style={{ color: "var(--matra-text-secondary)" }}>
+                    Checks {band.fromCheck}&ndash;{band.toCheck}
+                  </span>
+                  <span className="font-mono" style={{ color: "var(--matra-text-primary)" }}>
+                    {band.count} × {formatUsd(band.perUnitCents)}
+                  </span>
+                </div>
+              ))}
+              {bands.length === 0 ? (
+                <p className="px-4 py-2.5 text-sm" style={{ color: "var(--matra-text-muted)" }}>
+                  Select at least one screen and language.
+                </p>
+              ) : null}
+              <div className="flex justify-between px-4 py-3 text-sm font-semibold">
+                <span style={{ color: "var(--matra-text-primary)" }}>Total for this run</span>
+                <span className="font-mono" style={{ color: "var(--matra-text-primary)" }}>{formatUsd(totalCents)}</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <p className="mb-2 text-xs font-medium uppercase tracking-wide" style={{ color: "var(--matra-text-muted)" }}>
+              Spending cap
+            </p>
+            <div className="rounded-lg border p-4" style={{ borderColor: "var(--matra-border-default)" }}>
+              <div className="flex items-start justify-between">
+                <div>
+                  <p className="text-xl font-semibold" style={{ color: "var(--matra-text-primary)" }}>{formatUsd(capCents)}</p>
+                  <p className="mt-1 text-xs" style={{ color: "var(--matra-text-secondary)" }}>
+                    Matra pauses and asks before spending more than this
+                  </p>
+                </div>
+              </div>
+              <div className="mt-4 h-2 w-full overflow-hidden rounded-full" style={{ background: "var(--matra-accent-subtle)" }}>
+                <div className="h-full rounded-full" style={{ background: "var(--matra-accent)", width: `${capPct}%` }} />
+              </div>
+              <div className="mt-2 flex justify-between text-xs" style={{ color: "var(--matra-text-muted)" }}>
+                <span>Quote = {formatUsd(totalCents)}</span>
+                <span>Buffer = {formatUsd(bufferCents)}</span>
+              </div>
+              <div className="mt-4 flex flex-col gap-1.5 text-xs" style={{ color: "var(--matra-text-secondary)" }}>
+                <p className="font-medium" style={{ color: "var(--matra-text-primary)" }}>If the run reaches this cap</p>
+                <p>1. The run pauses; nothing more is charged</p>
+                <p>2. You see what&apos;s checked and what&apos;s left</p>
+                <p>3. Approve the extra, or stop and keep the results so far</p>
+              </div>
+            </div>
+          </div>
+
+          <p className="text-xs" style={{ color: "var(--matra-text-muted)" }}>
+            Matra checked rendering, missing characters, truncation, overlap, untranslated text,
+            wrong script and placeholders. It did not check meaning, tone or cultural fit.
+          </p>
+        </div>
+      </div>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { TestModeBanner } from "@/components/landing/TestModeBanner";
+import { AppHeader } from "@/components/app/AppHeader";
 import { db } from "@/lib/db";
 import { QuoteForm } from "./QuoteForm";
 
@@ -10,6 +11,7 @@ export default async function QuotePage({ params }: { params: Promise<{ ws: stri
 
   return (
     <div className="flex min-h-screen flex-col">
+      <AppHeader />
       <TestModeBanner />
       <QuoteForm workspaceId={workspace.id} priorUnits={workspace.priorUnits} />
     </div>

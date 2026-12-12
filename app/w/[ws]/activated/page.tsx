@@ -1,4 +1,5 @@
 import { TestModeBanner } from "@/components/landing/TestModeBanner";
+import { AppHeader } from "@/components/app/AppHeader";
 import { ActivationPoll } from "./ActivationPoll";
 
 export default async function ActivatedPage({
@@ -13,6 +14,7 @@ export default async function ActivatedPage({
 
   return (
     <div className="flex min-h-screen flex-col">
+      <AppHeader />
       <TestModeBanner />
       <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
         <div

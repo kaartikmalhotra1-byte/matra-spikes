@@ -52,8 +52,11 @@
 /* Type styles, from Figma text styles + this task's explicit overrides. */
 
 .wordmark {
-  font-size: 16px;
-  line-height: 24px;
+  /* The nav logo is a flattened 64x16px SVG in Figma, not live text; 16px
+     rendered this word at 42x16 — nowhere near as wide as the asset.
+     24px matches it almost exactly (measured 63x24). */
+  font-size: 24px;
+  line-height: 1;
   font-weight: 610;
   font-stretch: 98%;
   letter-spacing: 0.01em;
@@ -86,8 +89,8 @@
 }
 
 .stepCaption {
-  font-size: 15px;
-  line-height: 22px;
+  font-size: 16px;
+  line-height: 24px;
   font-weight: 500;
 }
 
@@ -106,24 +109,17 @@
 
 /*
  * Button states, from the Button component set (node 7:10744): Medium /
- * Primary and Medium / Secondary, Enabled/Hover/Pressed. Hover keeps the
- * same background and adds the design system's shared elevation shadow;
- * pressed swaps to a distinct background per variant.
+ * Primary and Medium / Secondary, Enabled/Hover/Pressed. Pressed swaps to
+ * a distinct background per variant. (Figma's hover state also adds an
+ * elevation shadow, but its y-offsets are large enough to get clipped
+ * against this section's overflow-hidden and read as a visual glitch, so
+ * it's dropped — hover is background-only here.)
  */
-.btnElevated:hover {
-  box-shadow:
-    0 7px 7.5px rgba(138, 134, 126, 0.102),
-    0 28px 14px rgba(138, 134, 126, 0.09),
-    0 63px 19px rgba(138, 134, 126, 0.051),
-    0 113px 22.5px rgba(138, 134, 126, 0.012);
-}
-
 .btnPrimary,
 .btnSecondary {
   transition:
     background-color 120ms ease,
-    color 120ms ease,
-    box-shadow 120ms ease;
+    color 120ms ease;
 }
 
 .btnPrimary {

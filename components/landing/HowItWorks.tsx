@@ -61,48 +61,51 @@ export function HowItWorks() {
           style={{ borderColor: "var(--matra-border-default)" }}
         />
 
-        <ol className="grid grid-cols-1 gap-y-12 sm:grid-cols-2 lg:flex lg:flex-row lg:items-start lg:gap-0">
-          {STEPS.map((step, i) => (
+        {/* Figma (node 16:11829) lays these out as a flat flex row —
+            4 fixed 240x240 icon columns and 3 small arrow connectors,
+            space-distributed with justify-between — rather than 4 equal
+            stretched columns. Mirrored here with the arrows as their own
+            (decorative) list items between the step items. */}
+        <ol className="grid grid-cols-1 gap-y-12 sm:grid-cols-2 lg:flex lg:flex-row lg:items-center lg:justify-between lg:gap-0">
+          {STEPS.flatMap((step, i) => [
             <li
               key={step.lead}
-              className="flex items-stretch gap-0 lg:flex-1"
+              className="flex flex-col items-center gap-4 text-center lg:w-[240px] lg:shrink-0"
             >
-              <div className="flex flex-1 flex-col items-center gap-4 text-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={assetPath(step.icon)}
+                alt={step.alt}
+                className="h-24 w-24 shrink-0 sm:h-32 sm:w-32 lg:h-[240px] lg:w-[240px]"
+              />
+              <p
+                className={styles.stepCaption}
+                style={{ color: "var(--matra-text-secondary)" }}
+              >
+                <strong
+                  className="font-semibold"
+                  style={{ color: "var(--matra-text-primary)" }}
+                >
+                  {step.lead}:
+                </strong>{" "}
+                {step.rest}
+              </p>
+            </li>,
+            i < STEPS.length - 1 ? (
+              <li
+                key={`${step.lead}-arrow`}
+                className="hidden shrink-0 items-center justify-center lg:flex lg:w-[47px]"
+                aria-hidden="true"
+              >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={assetPath(step.icon)}
-                  alt={step.alt}
-                  className="h-24 w-24 shrink-0 sm:h-32 sm:w-32 lg:h-[180px] lg:w-[180px]"
+                  src={assetPath("/illustrations/matra-step-arrow.svg")}
+                  alt=""
+                  className="h-3 w-full"
                 />
-                <p
-                  className={styles.stepCaption}
-                  style={{ color: "var(--matra-text-secondary)" }}
-                >
-                  <strong
-                    className="font-semibold"
-                    style={{ color: "var(--matra-text-primary)" }}
-                  >
-                    {step.lead}:
-                  </strong>{" "}
-                  {step.rest}
-                </p>
-              </div>
-
-              {i < STEPS.length - 1 ? (
-                <div
-                  className="hidden shrink-0 items-center justify-center lg:flex lg:w-10 lg:pt-[84px]"
-                  aria-hidden="true"
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={assetPath("/illustrations/matra-step-arrow.svg")}
-                    alt=""
-                    className="h-3 w-10"
-                  />
-                </div>
-              ) : null}
-            </li>
-          ))}
+              </li>
+            ) : null,
+          ])}
         </ol>
       </div>
     </section>

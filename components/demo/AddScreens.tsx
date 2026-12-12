@@ -63,60 +63,65 @@ export function AddScreens() {
         </ul>
       </div>
 
-      <div className="flex w-full flex-col items-center gap-3">
-        <div className="flex w-full max-w-[400px] flex-col items-center gap-2 sm:w-auto sm:max-w-none sm:flex-row sm:justify-center">
-          {/* TODO: should POST to /api/demo/start (not built yet) and load
-              the Pocketwise sample screens into the check queue. */}
-          <button
-            type="button"
-            className={`${styles.buttonLabel} ${styles.btnPrimary} h-12 w-full rounded-lg px-8 sm:w-[400px] sm:shrink-0`}
-          >
-            Try it with sample screens
-          </button>
-          <span
-            className={`${styles.stepCaption} hidden shrink-0 items-center gap-2 whitespace-nowrap sm:flex`}
-            style={{ color: "var(--matra-text-secondary)" }}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={assetPath("/illustrations/matra-icon-arrow-left.svg")}
-              alt=""
-              aria-hidden="true"
-              className="h-6 w-6"
-            />
-            Happy flow
-          </span>
-        </div>
+      {/*
+       * Figma (node 18:12090) puts the button column at a fixed x
+       * regardless of row content, with annotations in their own column
+       * further right — not each row centered as its own unit. A grid
+       * with a fixed first column reproduces that; independently
+       * flex-centering each row (the earlier approach) let a row's
+       * annotation length push its button left/right out of line with
+       * the others.
+       */}
+      <div className="grid grid-cols-1 items-center justify-items-center gap-x-3 gap-y-2 sm:grid-cols-[400px_auto] sm:justify-items-stretch">
+        {/* TODO: should POST to /api/demo/start (not built yet) and load
+            the Pocketwise sample screens into the check queue. */}
+        <button
+          type="button"
+          className={`${styles.buttonLabel} ${styles.btnPrimary} h-12 w-full max-w-[400px] rounded-lg px-8 sm:max-w-none`}
+        >
+          Try it with sample screens
+        </button>
+        <span
+          className={`${styles.stepCaption} hidden items-center gap-2 whitespace-nowrap sm:flex`}
+          style={{ color: "var(--matra-text-secondary)" }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={assetPath("/illustrations/matra-icon-arrow-left.svg")}
+            alt=""
+            aria-hidden="true"
+            className="h-6 w-6"
+          />
+          Happy flow
+        </span>
 
-        <div className="flex w-full max-w-[400px] flex-col items-center gap-2 sm:w-auto sm:max-w-none sm:flex-row sm:justify-center">
-          {/* TODO: should open a real upload flow (owned by the
-              billing/check-pipeline session) once it exists. */}
-          <button
-            type="button"
-            className={`${styles.buttonLabel} ${styles.btnSecondary} h-12 w-full rounded-lg px-8 sm:w-[400px] sm:shrink-0`}
-          >
-            Upload your own screens
-          </button>
-          <span
-            className={`${styles.stepCaption} hidden shrink-0 items-center gap-2 whitespace-nowrap sm:flex`}
-            style={{ color: "var(--matra-text-secondary)" }}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={assetPath("/illustrations/matra-icon-arrow-left.svg")}
-              alt=""
-              aria-hidden="true"
-              className="h-6 w-6"
-            />
-            Works real-time (Try it out)
-          </span>
-        </div>
+        {/* TODO: should open a real upload flow (owned by the
+            billing/check-pipeline session) once it exists. */}
+        <button
+          type="button"
+          className={`${styles.buttonLabel} ${styles.btnSecondary} h-12 w-full max-w-[400px] rounded-lg px-8 sm:max-w-none`}
+        >
+          Upload your own screens
+        </button>
+        <span
+          className={`${styles.stepCaption} hidden items-center gap-2 whitespace-nowrap sm:flex`}
+          style={{ color: "var(--matra-text-secondary)" }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={assetPath("/illustrations/matra-icon-arrow-left.svg")}
+            alt=""
+            aria-hidden="true"
+            className="h-6 w-6"
+          />
+          Works real-time (Try it out)
+        </span>
 
         {/* TODO: should open a dialog to paste a Figma link, once that
             flow exists. */}
         <button
           type="button"
-          className={`${styles.buttonLabel} ${styles.btnTertiary} h-12 w-full rounded-lg px-8`}
+          className={`${styles.buttonLabel} ${styles.btnTertiary} h-12 w-full max-w-[400px] rounded-lg px-8 sm:max-w-none`}
         >
           Share figma link
         </button>

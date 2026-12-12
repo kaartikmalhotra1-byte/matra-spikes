@@ -1,5 +1,10 @@
 import styles from "./tokens.module.css";
 
+/**
+ * Render this at the top of every page in this app (landing, /demo, and
+ * any later one) — the whole Stripe-loop demo runs in test mode, and this
+ * is the only thing telling a visitor that.
+ */
 export function TestModeBanner() {
   return (
     <div

@@ -72,17 +72,6 @@
   letter-spacing: -0.01em;
 }
 
-.heroDevanagari {
-  font-size: 72px;
-  /* Overrides the [lang="hi"] 1.75 wrapping rule above: this is one
-     short display line, not wrapped body copy, so it uses Figma's own
-     120px leading instead. */
-  line-height: 1 !important;
-  font-weight: 560;
-  font-stretch: 90%;
-  letter-spacing: -0.01em;
-}
-
 .subheading {
   font-size: 20px;
   line-height: 28px;

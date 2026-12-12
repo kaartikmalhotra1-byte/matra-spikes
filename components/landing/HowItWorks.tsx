@@ -38,7 +38,7 @@ export function HowItWorks() {
       id="how-it-works"
       className="px-6 pt-10 pb-16 sm:px-10 lg:px-20 lg:pt-14 lg:pb-24"
     >
-      <div className="mx-auto flex max-w-[1120px] flex-col gap-8 lg:gap-14">
+      <div className="mx-auto flex max-w-[1280px] flex-col gap-8 lg:gap-14">
         <div className="flex flex-col gap-2">
           <h2
             className={styles.displayHeadline}
@@ -50,7 +50,8 @@ export function HowItWorks() {
             className={styles.subheading}
             style={{ color: "var(--matra-text-secondary)" }}
           >
-            Intelligence that is built across multiple languages
+            Matra ensure translations match use-case, no script is clipped
+            due to different line heights &amp; more.
           </p>
         </div>
 

@@ -1,4 +1,3 @@
-import { assetPath } from "./assetPath";
 import styles from "./tokens.module.css";
 import { TrySampleButton } from "./TrySampleButton";
 
@@ -10,7 +9,7 @@ export function Hero() {
           it's hidden from assistive tech, not given alt text. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={assetPath("/illustrations/matra-hero-background.svg")}
+        src={"/illustrations/matra-hero-background.svg"}
         alt=""
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[480px] w-full select-none object-cover object-top sm:h-[560px] lg:h-[640px]"
@@ -46,7 +45,7 @@ export function Hero() {
 
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={assetPath("/illustrations/matra-hero-landing.svg")}
+          src={"/illustrations/matra-hero-landing.svg"}
           alt="Two phone screens side by side: an English money app and its Hindi translation, with a magnifying glass circling a mistranslated word for review"
           className="w-full max-w-[600px] lg:w-[600px] lg:flex-shrink-0"
         />

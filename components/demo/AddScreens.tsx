@@ -1,4 +1,3 @@
-import { assetPath } from "../landing/assetPath";
 import styles from "../landing/tokens.module.css";
 
 const CHECKLIST = [
@@ -22,7 +21,7 @@ export function AddScreens() {
       <div className="flex flex-col items-center gap-8">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={assetPath("/illustrations/matra-upload-screens.svg")}
+          src={"/illustrations/matra-upload-screens.svg"}
           alt="A smartphone being lifted out of an open shipping box by a hand"
           className="h-[200px] w-[254px] sm:h-[240px] sm:w-[305px]"
         />
@@ -47,7 +46,7 @@ export function AddScreens() {
             <li key={item} className="flex items-start gap-2 sm:items-center">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={assetPath("/illustrations/matra-icon-check.svg")}
+                src={"/illustrations/matra-icon-check.svg"}
                 alt=""
                 aria-hidden="true"
                 className="h-6 w-6 shrink-0"
@@ -87,7 +86,7 @@ export function AddScreens() {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={assetPath("/illustrations/matra-icon-arrow-left.svg")}
+            src={"/illustrations/matra-icon-arrow-left.svg"}
             alt=""
             aria-hidden="true"
             className="h-6 w-6"
@@ -109,7 +108,7 @@ export function AddScreens() {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={assetPath("/illustrations/matra-icon-arrow-left.svg")}
+            src={"/illustrations/matra-icon-arrow-left.svg"}
             alt=""
             aria-hidden="true"
             className="h-6 w-6"

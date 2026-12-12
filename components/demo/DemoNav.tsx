@@ -1,4 +1,3 @@
-import { assetPath } from "../landing/assetPath";
 import styles from "../landing/tokens.module.css";
 
 /**
@@ -27,7 +26,7 @@ export function DemoNav() {
         <div className="flex items-center gap-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={assetPath("/illustrations/matra-icon-user.svg")}
+            src={"/illustrations/matra-icon-user.svg"}
             alt=""
             aria-hidden="true"
             className="h-6 w-6"
@@ -41,7 +40,7 @@ export function DemoNav() {
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={assetPath("/illustrations/matra-icon-chevron.svg")}
+          src={"/illustrations/matra-icon-chevron.svg"}
           alt=""
           aria-hidden="true"
           className="h-6 w-6"

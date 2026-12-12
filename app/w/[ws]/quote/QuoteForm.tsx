@@ -43,21 +43,26 @@ export function QuoteForm({ workspaceId, priorUnits }: { workspaceId: string; pr
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ workspaceId, screens, languages: langs }),
       });
-      const { run } = await runRes.json();
+      const runBody = await runRes.json();
+      if (!runRes.ok) {
+        setError(runBody.error || "Could not create the run.");
+        setLoading(false);
+        return;
+      }
       const checkoutRes = await fetch("/api/checkout/setup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ workspaceId, runId: run.id }),
+        body: JSON.stringify({ workspaceId, runId: runBody.run.id }),
       });
-      const { url } = await checkoutRes.json();
-      if (url) {
-        window.location.href = url;
-      } else {
-        setError("Could not start Stripe Checkout.");
+      const checkoutBody = await checkoutRes.json();
+      if (!checkoutRes.ok || !checkoutBody.url) {
+        setError(checkoutBody.error || "Could not start Stripe Checkout.");
         setLoading(false);
+        return;
       }
+      window.location.href = checkoutBody.url;
     } catch {
-      setError("Something went wrong talking to the server.");
+      setError("Could not reach the server. Check your connection and try again.");
       setLoading(false);
     }
   }

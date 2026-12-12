@@ -19,11 +19,14 @@ export async function GET(_req: Request, { params }: { params: Promise<{ ws: str
 
     let total = 0;
     if (meterId) {
+      // No value_grouping_window: Stripe requires start_time/end_time to sit
+      // on that window's boundaries (e.g. midnight UTC for "day"), which a
+      // workspace created mid-day never does. Omitting it gets one summary
+      // row for the whole start_time..end_time range, no alignment needed.
       const result = await stripe.billing.meters.listEventSummaries(meterId, {
         customer: ws.stripeCustomerId,
         start_time: periodStart,
         end_time: Math.floor(Date.now() / 1000),
-        value_grouping_window: "day",
       });
       total = result.data.reduce((sum, row) => sum + row.aggregated_value, 0);
     }

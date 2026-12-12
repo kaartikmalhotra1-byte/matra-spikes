@@ -1,4 +1,3 @@
-import { assetPath } from "./assetPath";
 import styles from "./tokens.module.css";
 
 const STEPS: Array<{
@@ -74,7 +73,7 @@ export function HowItWorks() {
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={assetPath(step.icon)}
+                src={step.icon}
                 alt={step.alt}
                 className="h-24 w-24 shrink-0 sm:h-32 sm:w-32 lg:h-[240px] lg:w-[240px]"
               />
@@ -99,7 +98,7 @@ export function HowItWorks() {
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={assetPath("/illustrations/matra-step-arrow.svg")}
+                  src={"/illustrations/matra-step-arrow.svg"}
                   alt=""
                   className="h-3 w-full"
                 />

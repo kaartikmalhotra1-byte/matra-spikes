@@ -93,9 +93,28 @@ export function RunClient({
     return tier === tab;
   });
 
+  const [disputeFailed, setDisputeFailed] = useState<Set<string>>(new Set());
+
   async function disputeFinding(id: string) {
     setDisputed((prev) => new Set(prev).add(id));
-    await fetch(`/api/findings/${id}/dispute`, { method: "POST" });
+    try {
+      const res = await fetch(`/api/findings/${id}/dispute`, { method: "POST" });
+      if (!res.ok) {
+        setDisputed((prev) => {
+          const next = new Set(prev);
+          next.delete(id);
+          return next;
+        });
+        setDisputeFailed((prev) => new Set(prev).add(id));
+      }
+    } catch {
+      setDisputed((prev) => {
+        const next = new Set(prev);
+        next.delete(id);
+        return next;
+      });
+      setDisputeFailed((prev) => new Set(prev).add(id));
+    }
   }
 
   if (running) {
@@ -104,6 +123,9 @@ export function RunClient({
         <h1 className="text-xl font-semibold" style={{ color: "var(--matra-text-primary)" }}>
           Checking {pairs.length} screens...
         </h1>
+        <p className="text-xs" style={{ color: "var(--matra-text-muted)" }}>
+          For judges: rule checks run live on every string; billing runs on Stripe test mode.
+        </p>
         <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
           {pairs.map((p, idx) => {
             const done = results.find((r) => r.screen === p.screen && r.lang === p.lang);
@@ -142,6 +164,10 @@ export function RunClient({
         <p className="mt-1 text-sm" style={{ color: "var(--matra-text-secondary)" }}>
           {bySeverity.high} high, {bySeverity.medium} medium, {bySeverity.low} low across {pairs.length} checks.
           {pausedAtCap ? " Run paused at the approved cap." : ""}
+        </p>
+        <p className="mt-2 text-xs" style={{ color: "var(--matra-text-muted)" }}>
+          This version runs rule checks on every translated string. Visual checks (clipped marks,
+          missing glyphs, overlap) are next.
         </p>
       </div>
 
@@ -185,6 +211,9 @@ export function RunClient({
                   {f.stringKey}
                 </span>
               </div>
+              <p className="text-xs font-medium" style={{ color: "var(--matra-text-secondary)" }}>
+                {f.tier === "confirmed" ? "Confirmed · rule check" : "Needs a human look · rule check"}
+              </p>
               <p className="text-sm" style={{ color: "var(--matra-text-primary)" }}>{f.explanation}</p>
               {f.textSeen ? (
                 <p lang="hi" className="text-sm" style={{ color: "var(--matra-text-secondary)" }}>
@@ -192,16 +221,22 @@ export function RunClient({
                 </p>
               ) : null}
               <p className="text-xs" style={{ color: "var(--matra-text-muted)" }}>{f.fixHint}</p>
-              <div>
-                <button
-                  type="button"
-                  disabled={disputed.has(f.id) || !!f.disputedAt}
-                  onClick={() => disputeFinding(f.id)}
-                  className="text-xs underline disabled:no-underline disabled:opacity-50"
-                  style={{ color: "var(--matra-accent)" }}
-                >
-                  {disputed.has(f.id) || f.disputedAt ? "Credited" : "Not a bug"}
-                </button>
+              <div className="flex items-center gap-2">
+                {disputeFailed.has(f.id) ? (
+                  <p className="text-xs" style={{ color: "var(--matra-danger)" }}>
+                    Could not process the refund. Please mention this in your submission notes.
+                  </p>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={disputed.has(f.id) || !!f.disputedAt}
+                    onClick={() => disputeFinding(f.id)}
+                    className="text-xs underline disabled:no-underline disabled:opacity-50"
+                    style={{ color: "var(--matra-accent)" }}
+                  >
+                    {disputed.has(f.id) || f.disputedAt ? "Credited" : "Not a bug"}
+                  </button>
+                )}
               </div>
             </div>
           ))

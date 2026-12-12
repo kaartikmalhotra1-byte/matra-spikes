@@ -36,7 +36,7 @@ export async function POST() {
       createdAt: new Date().toISOString(),
     });
 
-    return NextResponse.json({ workspaceId: ws.id, dbBackend: process.env.DATABASE_URL ? "neon" : "memory" });
+    return NextResponse.json({ workspaceId: ws.id });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Could not start a demo workspace.";
     return NextResponse.json({ error: message }, { status: 502 });
